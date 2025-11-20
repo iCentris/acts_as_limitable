@@ -14,12 +14,12 @@ Gem::Specification.new do |gem|
   gem.date = %q{2016-02-15}
   gem.summary = "Rate limiting for Rails."
 
-  gem.add_runtime_dependency 'rails'
+  gem.add_runtime_dependency 'rails', '~> 5.0'
   gem.add_runtime_dependency 'redis'
   
   gem.add_development_dependency 'byebug'
   gem.add_development_dependency 'rspec'
-  gem.add_development_dependency 'sqlite3'
+  gem.add_development_dependency 'sqlite3', '~> 1.4'
   gem.add_development_dependency "rspec-rails"
   gem.add_development_dependency "rails-dummy"
   

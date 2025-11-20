@@ -21,8 +21,8 @@ module TestMethods
   end
 
   def self.included(base)
-    base.belongs_to :user  
-    base.extend ClassMethods                                                                                                                                                  
+    base.belongs_to :user, optional: true
+    base.extend ClassMethods
   end
 
   def limited1;puts "limited1";true;end

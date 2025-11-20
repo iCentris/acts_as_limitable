@@ -11,7 +11,10 @@ ActiveRecord::Base.establish_connection(:adapter => "sqlite3", :database => ":me
 ActiveRecord::Base.logger = Logger.new(File.join(File.dirname(__FILE__),'debug.log'))
 ActiveRecord::Base.logger.level = Logger::INFO
 
-load(File.dirname(__FILE__) + '/extras/schema.rb')
+# Run migrations
+ActiveRecord::Migration.verbose = false
+ActiveRecord::MigrationContext.new(File.join(File.dirname(__FILE__), 'dummy/db/migrate')).migrate
+
 load(File.dirname(__FILE__) + '/extras/models.rb')
 
 RSpec.configure do |config|
